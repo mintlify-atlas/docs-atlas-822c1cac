@@ -1,97 +1,58 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Hotel Guevarini"
+description: "A complete hotel management system for administering guests, rooms, reservations, and users with role-based access control."
 ---
 
-## Setting up
+Welcome to the Hotel Guevarini documentation. This system gives hotel staff a centralized web application to manage every aspect of hotel operations — from guest check-in to room inventory and reservation tracking.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Set up and launch the system in your local environment in minutes.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Installation" icon="download" href="/installation">
+    Step-by-step guide to prerequisites, database setup, and dependencies.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Core Features" icon="hotel" href="/features/authentication">
+    Explore authentication, client management, rooms, and reservations.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Configuration" icon="gear" href="/configuration/database">
+    Configure your database connection and email (SMTP) settings.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What you can do
 
-Everything you need to create world-class documentation.
+Hotel Guevarini covers the full operational lifecycle of a hotel:
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+<CardGroup cols={2}>
+  <Card title="Authentication & Security" icon="lock" href="/features/authentication">
+    Secure login, email verification, password recovery, and role-based access for Administrators and Clients.
   </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
+  <Card title="Client Management" icon="users" href="/features/clients">
+    Maintain a centralized guest database with contact details and active/inactive status tracking.
   </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
+  <Card title="Room Inventory" icon="bed" href="/features/rooms">
+    Manage room types (Single, Double, Suite), pricing, and real-time availability status.
   </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
+  <Card title="Reservations" icon="calendar" href="/features/reservations">
+    Create, confirm, and cancel reservations with date validation and full history tracking.
   </Card>
-</Columns>
+</CardGroup>
 
-## Need inspiration?
+## Get started in 3 steps
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Steps>
+  <Step title="Set up your environment">
+    Install a local web server (XAMPP, WAMP, or Laragon) with PHP 7.4+ and MySQL. See [Installation](/installation) for details.
+  </Step>
+  <Step title="Import the database and configure credentials">
+    Import `base_de_datos.sql` into MySQL, then update your database and SMTP credentials. See [Database Configuration](/configuration/database).
+  </Step>
+  <Step title="Log in and start managing">
+    Open your browser, navigate to the login page, and sign in with the pre-configured test accounts. See [Quick Start](/quickstart).
+  </Step>
+</Steps>
+
+<Note>
+  Hotel Guevarini is built with PHP 7.4+ and MySQL. Make sure your environment meets these requirements before proceeding.
+</Note>

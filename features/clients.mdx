@@ -1,0 +1,91 @@
+---
+title: "Client Management"
+description: "How Administrators create, edit, and manage guest client records in Hotel Guevarini."
+---
+
+Clients are **guest records** — the people who stay at the hotel. Each client record stores a name, phone number, and an active/inactive status. Client records are separate from user accounts, though they can be linked to one.
+
+<Note>
+Only Administrators can access the client management section. Attempting to access `/views/clientes/clientes.php` without an Administrator session redirects to the login page.
+</Note>
+
+---
+
+## Viewing the Client List
+
+Navigate from the dashboard to **Clientes** in the navigation bar. The page displays a table of all clients with the following columns:
+
+| Column | Description |
+|---|---|
+| ID Cliente | Auto-generated numeric identifier |
+| Nombre Completo | Full name of the guest |
+| Teléfono | Contact phone number |
+| Estado | `Activo` or `Inactivo` |
+| Acción | Edit and Delete buttons |
+
+Clients are ordered from newest to oldest by ID.
+
+---
+
+## Adding a New Client
+
+<Steps>
+  <Step title="Click '+ Nuevo Cliente'">
+    On the client list page, click the **+ Nuevo Cliente** button in the top-right corner. This opens `/views/clientes/nuevo_cliente.php`.
+  </Step>
+  <Step title="Fill in the form">
+    Complete the following fields:
+
+    - **Nombre Completo** — Full name of the guest (required)
+    - **Teléfono** — Contact phone number (required)
+    - **Estado del Cliente** — Select `Activo` or `Inactivo`
+  </Step>
+  <Step title="Save the client">
+    Click **Guardar Cliente**. The record is inserted into the `clientes` table and you are redirected to the client list with a success message.
+  </Step>
+</Steps>
+
+---
+
+## Editing a Client
+
+<Steps>
+  <Step title="Click 'Editar' on the client row">
+    In the client list, click the **Editar** button next to the client you want to update. This opens `/views/clientes/editar_cliente.php?id={id}`.
+  </Step>
+  <Step title="Update the fields">
+    Modify the **Nombre Completo**, **Teléfono**, and/or **Estado** as needed. All fields are pre-filled with the current values.
+  </Step>
+  <Step title="Save changes">
+    Click **Actualizar Cliente**. Changes are saved and you are returned to the client list.
+  </Step>
+</Steps>
+
+---
+
+## Deactivating or Deleting a Client
+
+To remove a client, click the **Eliminar** button on the client's row. A confirmation modal appears before any deletion is performed.
+
+<Warning>
+Deleting a client also deletes all of their associated reservations due to the `ON DELETE CASCADE` constraint on the `reservaciones` table.
+</Warning>
+
+To preserve history while preventing new reservations, set the client's **Estado** to `Inactivo` using the edit form instead of deleting the record.
+
+---
+
+## Client Statuses
+
+| Status | Description |
+|---|---|
+| `Activo` | Client is eligible to be selected when creating a new reservation |
+| `Inactivo` | Client is hidden from the reservation creation form |
+
+---
+
+## Client–User Link
+
+The `clientes` table has an optional `id_usuario` foreign key. This links a client record to a user account, allowing a Client-role user to see only their own reservations. When a user self-registers, a client record is created automatically and linked to their account.
+
+Administrators can also link existing client records to user accounts manually by editing either record.

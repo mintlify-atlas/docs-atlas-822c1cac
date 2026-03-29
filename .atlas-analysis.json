@@ -1,0 +1,83 @@
+{
+  "projectType": "saas",
+  "projectName": "Hotel Guevarini",
+  "projectDescription": "A full-stack PHP/MySQL hotel management system for administering guests, rooms, reservations, and users with role-based access control.",
+  "theme": "almond",
+  "primaryColor": "#94cb04",
+  "lightColor": "#545454",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/authentication",
+              "features/clients",
+              "features/rooms",
+              "features/reservations",
+              "features/users"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/database",
+              "configuration/smtp-email",
+              "configuration/roles-permissions"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/database-schema",
+              "reference/file-structure",
+              "reference/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Role-based access control (Administrator and Client roles)",
+    "Secure login with email verification and password recovery via SMTP",
+    "Client management (create, edit, deactivate guests)",
+    "Room inventory management with type and status tracking (Available, Occupied, Maintenance)",
+    "Reservation lifecycle management (create, confirm, cancel)",
+    "Resend email verification for pending accounts",
+    "PDO-based MySQL database connection with error handling",
+    "PHPMailer integration for transactional emails"
+  ],
+  "publicApiSurface": [
+    "POST php/auth/validar_login.php — Authenticates a user session",
+    "POST php/auth/procesar_registro.php — Registers a new user account",
+    "POST php/auth/enviar_recuperacion.php — Sends password recovery email",
+    "POST php/auth/procesar_reset_password.php — Resets user password via token",
+    "POST php/auth/reenviar_verificacion.php — Resends email verification link",
+    "GET php/auth/logout.php — Destroys the user session",
+    "POST php/clientes/guardar_cliente.php — Creates a new client record",
+    "POST php/clientes/actualizar_cliente.php — Updates an existing client",
+    "POST php/clientes/eliminar_cliente.php — Deletes a client record",
+    "POST php/habitaciones/guardar_habitacion.php — Creates a new room",
+    "POST php/habitaciones/actualizar_habitacion.php — Updates room details/status",
+    "POST php/habitaciones/eliminar_habitacion.php — Deletes a room",
+    "POST php/reservaciones/guardar_reserva.php — Creates a new reservation",
+    "POST php/reservaciones/actualizar_reserva.php — Updates a reservation",
+    "POST php/reservaciones/cancelar_reserva.php — Cancels a reservation",
+    "POST php/reservaciones/eliminar_reserva.php — Deletes a reservation record",
+    "POST php/usuarios/guardar_usuario.php — Creates a new system user",
+    "POST php/usuarios/actualizar_usuario.php — Updates a user account",
+    "POST php/usuarios/eliminar_usuario.php — Deletes a user account"
+  ]
+}

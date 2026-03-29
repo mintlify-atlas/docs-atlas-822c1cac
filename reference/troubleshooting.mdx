@@ -1,0 +1,252 @@
+---
+title: "Troubleshooting"
+description: "Solutions to common setup and runtime problems in the Hotel Guevarini system."
+---
+
+<AccordionGroup>
+
+<Accordion title="Cannot connect to the database">
+
+The most common cause is a misconfigured `php/conexion.php` or a MySQL server that is not running.
+
+<Steps>
+
+### Confirm MySQL is running
+
+Open XAMPP (or your local server stack) and verify the MySQL module shows a green "Running" status. Start it if it is stopped.
+
+### Check your credentials in `php/conexion.php`
+
+```php
+private $host     = "localhost";
+private $db_name  = "hotel_guevarini_publico";
+private $username = "root";
+private $password = ""; // often empty on local installs
+```
+
+Update these four values to match your environment.
+
+### Confirm the database was imported
+
+Open your MySQL client (phpMyAdmin, DBeaver, or MySQL Workbench) and verify that the database `hotel_guevarini_publico` exists and contains the 5 tables (`roles`, `usuarios`, `clientes`, `habitaciones`, `reservaciones`). If it is missing, re-import `base_de_datos.sql`.
+
+```bash
+mysql -u root -p < base_de_datos.sql
+```
+
+### Verify the database name matches exactly
+
+The `db_name` value must be `hotel_guevarini_publico` — no extra spaces, no different capitalization.
+
+</Steps>
+
+</Accordion>
+
+<Accordion title="Page shows blank or PHP errors">
+
+A blank white page usually means a fatal PHP error that is being suppressed, or a missing dependency.
+
+<Steps>
+
+### Check your PHP version
+
+The application requires PHP 7.4 or higher. Run the following in your terminal to confirm:
+
+```bash
+php -v
+```
+
+### Enable PHP error display temporarily
+
+Add the following lines at the top of the problematic PHP file to surface the error:
+
+```php
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+```
+
+Remove these lines once the issue is identified.
+
+### Install Composer dependencies
+
+If the error references a missing class (commonly `PHPMailer`), the `vendor/` directory is absent. Run:
+
+```bash
+composer install
+```
+
+from the project root directory.
+
+</Steps>
+
+<Note>
+Check your web server's error log for more detail. In XAMPP, logs are typically found at `C:\xampp\apache\logs\error.log`.
+</Note>
+
+</Accordion>
+
+<Accordion title="Emails are not being sent">
+
+The system uses PHPMailer with an SMTP provider (Mailtrap by default) for verification and password-recovery emails.
+
+<Steps>
+
+### Confirm PHPMailer is installed
+
+Check that the `vendor/` directory exists in the project root. If not, run:
+
+```bash
+composer install
+```
+
+### Verify SMTP credentials in all four handler files
+
+The SMTP settings must be configured in each of these files individually:
+
+1. `php/auth/procesar_registro.php`
+2. `php/auth/enviar_recuperacion.php`
+3. `php/auth/reenviar_verificacion.php`
+4. `php/usuarios/guardar_usuario.php`
+
+Each file contains a block like this — replace the placeholder values:
+
+```php
+$mail->Host     = 'sandbox.smtp.mailtrap.io';
+$mail->Username = 'TU_USUARIO_SMTP';   // replace
+$mail->Password = 'TU_PASSWORD_SMTP';  // replace
+$mail->Port     = 'TU_PORT';           // replace
+```
+
+### Test with Mailtrap first
+
+Mailtrap's sandbox environment captures outgoing emails without delivering them to real inboxes, making it ideal for verifying SMTP configuration. Create a free account at [mailtrap.io](https://mailtrap.io) and copy the sandbox credentials into the four files above.
+
+</Steps>
+
+</Accordion>
+
+<Accordion title="Login fails with correct credentials">
+
+<Steps>
+
+### Check whether the account is email-verified
+
+Newly registered accounts require email verification before they can log in. The `verificado` column in the `usuarios` table must be `1`.
+
+Use the **"Resend verification email"** option on the login page to trigger a new verification link if the original email was lost.
+
+### Verify seed data was imported and accounts are marked as verified
+
+`base_de_datos.sql` includes an `UPDATE` statement at the bottom that marks the two seed accounts as verified:
+
+```sql
+UPDATE usuarios SET verificado = 1, token_verificacion = NULL
+WHERE verificado IS NULL OR verificado = 0;
+```
+
+If this was not executed, run it manually in your MySQL client.
+
+### Confirm the password matches
+
+The seed accounts use the plain-text password `12345`. If you have changed the password through the application, bcrypt hashing applies. Use the "Forgot password" flow to reset it.
+
+</Steps>
+
+</Accordion>
+
+<Accordion title="Forgot-password email is not arriving">
+
+<Steps>
+
+### Check your spam folder
+
+Emails sent from sandbox SMTP providers are sometimes flagged as spam.
+
+### Verify SMTP configuration in `enviar_recuperacion.php`
+
+Open `php/auth/enviar_recuperacion.php` and confirm that `$mail->Host`, `$mail->Username`, `$mail->Password`, and `$mail->Port` are all set to valid SMTP credentials.
+
+### Confirm the email address exists in the database
+
+The password-recovery flow only sends an email if the submitted address matches a record in the `usuarios` table. Query your database to verify:
+
+```sql
+SELECT correo FROM usuarios WHERE correo = 'the@address.com';
+```
+
+</Steps>
+
+</Accordion>
+
+<Accordion title="Permission denied or redirected to login unexpectedly">
+
+<Steps>
+
+### Log in again
+
+The most likely cause is an expired PHP session. Navigate to the login page and authenticate again.
+
+### Confirm `session_start()` is not blocked
+
+Each authenticated view must call `session_start()` before any output. If a file emits whitespace or a BOM character before the opening `<?php` tag, `session_start()` will fail silently and the session will appear empty. Open the affected file and ensure there are no characters before `<?php`.
+
+### Check server-level session configuration
+
+On some environments, the session save path may not be writable. Check `session.save_path` in your `php.ini` and ensure the directory exists and is writable by the web server process.
+
+</Steps>
+
+</Accordion>
+
+<Accordion title="Composer install fails">
+
+<Steps>
+
+### Confirm Composer is installed globally
+
+```bash
+composer --version
+```
+
+If the command is not found, download and install Composer from [getcomposer.org](https://getcomposer.org).
+
+### Verify your PHP version
+
+Composer 2 requires PHP 7.2.5 or higher. Run `php -v` to check.
+
+### Run from the project root
+
+The `composer install` command must be executed from the directory that contains `composer.json` — the project root (`CRUD-HOTEL-GUEVARINI-Publico/`), not a subdirectory.
+
+```bash
+composer install
+```
+
+</Steps>
+
+</Accordion>
+
+<Accordion title="'Room number already exists' error">
+
+Room numbers (`numero` column in `habitaciones`) are defined as `UNIQUE` in the database schema. Each room must have a distinct identifier.
+
+Choose a different number for the new room. Existing room numbers can be viewed in the Habitaciones section of the dashboard.
+
+<Tip>
+Room numbers are stored as `VARCHAR(10)`, so alphanumeric identifiers like `101A` or `Suite-3` are valid.
+</Tip>
+
+</Accordion>
+
+</AccordionGroup>
+
+---
+
+## Getting Help
+
+If you encounter an issue not covered here, open a report on the GitHub repository:
+
+- **Emir Polito** — [github.com/EmirPolito](https://github.com/EmirPolito)
+- **Irving Mendez** — [github.com/1RV1N6-M3ND3Z](https://github.com/1RV1N6-M3ND3Z)
+
+When reporting an issue, include your PHP version (`php -v`), web server stack (XAMPP, WAMP, etc.), and any error messages from your PHP or Apache logs.

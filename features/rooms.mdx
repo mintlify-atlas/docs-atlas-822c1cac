@@ -1,0 +1,100 @@
+---
+title: "Room Management"
+description: "How to view, create, edit, and delete hotel rooms in Hotel Guevarini."
+---
+
+The Rooms module lets you manage the physical rooms available at Hotel Guevarini. Administrators have full create, edit, and delete access. Clients can only view rooms with an `Available` status.
+
+---
+
+## Viewing Rooms
+
+Navigate from the dashboard to **Habitaciones**. The page displays a table with the following columns:
+
+| Column | Description |
+|---|---|
+| Número | Unique room identifier (e.g., `101A`) |
+| Tipo | Room type (e.g., Sencilla, Doble, Suite) |
+| Precio x Noche | Nightly price in decimal format |
+| Estado | Current room status |
+| Acción | Edit and Delete buttons (Administrators only) |
+
+**Administrators** see all rooms regardless of status. **Clients** see only rooms with status `Disponible`.
+
+---
+
+## Room Types and Example Prices
+
+The following rooms are included in the seed data:
+
+| Room Number | Type | Price / Night | Initial Status |
+|---|---|---|---|
+| `101A` | Sencilla | $50.00 | Disponible |
+| `105B` | Doble | $85.00 | Ocupada |
+| `201C` | Suite | $150.00 | Mantenimiento |
+| `302A` | Doble | $85.00 | Disponible |
+
+Room types are free-text — they are not restricted to an ENUM, so you can define any category that fits your property.
+
+---
+
+## Adding a Room
+
+<Steps>
+  <Step title="Click '+ Añadir Habitación'">
+    On the room list page, click **+ Añadir Habitación**. This button is only visible to Administrators. It opens `/views/habitaciones/nueva_habitacion.php`.
+  </Step>
+  <Step title="Fill in the room details">
+    Complete all required fields:
+
+    - **Número** — A unique room identifier such as `101A` or `302B`. The system rejects duplicates.
+    - **Tipo** — Room category (e.g., Sencilla, Doble, Suite).
+    - **Precio por noche ($)** — Nightly rate as a decimal number greater than zero.
+    - **Estado Inicial** — Choose `Disponible`, `Ocupada`, or `Mantenimiento`.
+  </Step>
+  <Step title="Save the room">
+    Click **Guardar Habitación**. The record is inserted and you are returned to the room list with a confirmation message.
+  </Step>
+</Steps>
+
+<Note>
+Room numbers must be unique across the entire system. Attempting to save a room with a number that already exists will display an error and no record will be created.
+</Note>
+
+---
+
+## Editing a Room
+
+<Steps>
+  <Step title="Click 'Editar' on the room row">
+    In the room list, click **Editar** next to the room you want to update. This opens `/views/habitaciones/editar_habitacion.php?id={id}`.
+  </Step>
+  <Step title="Update the fields">
+    Modify the **Número**, **Tipo**, **Precio**, and/or **Estado** as needed. All fields are pre-populated with the current values.
+  </Step>
+  <Step title="Save changes">
+    Click **Actualizar Habitación**. Changes are saved and you are redirected to the room list.
+  </Step>
+</Steps>
+
+---
+
+## Deleting a Room
+
+Click the **Eliminar** button on the room's row. A confirmation modal appears before deletion is performed.
+
+<Warning>
+Deleting a room also deletes all reservations associated with it due to the `ON DELETE CASCADE` constraint on the `reservaciones` table.
+</Warning>
+
+---
+
+## Room Statuses
+
+| Status | Description |
+|---|---|
+| `Disponible` | Room is available and can be selected when creating a reservation |
+| `Ocupada` | Room is currently assigned to a reservation; hidden from the new-reservation room selector |
+| `Mantenimiento` | Room is under maintenance; hidden from the new-reservation room selector and from Client view |
+
+When a new reservation is saved, the assigned room's status is automatically updated to `Ocupada`.
